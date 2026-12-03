@@ -47,4 +47,6 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 - Advisory findings of the T1-T4 reviews were not captured: the output was filtered to its outcome, so any non-blocking notes are unknown.
 - Still untested: 10 s send timeout.
 - T5b commit 53eeadf: review medium, under_budget (pending in slice from boundary ae527f6).
-- Next: T6.
+- T6 commit dcb6f2e: slice ae527f6..dcb6f2e (T5b + T6) review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-3e04c984a7e719e8). Next reviewed boundary: dcb6f2e.
+- T6 advisory findings, not accepted or fixed: (R3-001) config tests do not assert the secrets reach Config, nor the exact 32-byte boundary; (R3-002) a non-Unicode PUBSUB_LISTEN_ADDRESS silently falls back to the default; (R3-003) a client flooding frames can delay its own session only.
+- Next: all tasks done. User decides on the T6 findings, merge to main, remote repository and VPS deployment.

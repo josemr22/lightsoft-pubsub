@@ -11,10 +11,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use subtle::ConstantTimeEq;
 
-use crate::{AppState, hub_registry::HubMessage};
+use crate::{AppState, hub_name::is_valid_hub_name, hub_registry::HubMessage};
 
 const BEARER_PREFIX: &str = "Bearer ";
-const MAX_HUB_NAME_LENGTH: usize = 64;
 
 #[derive(Deserialize)]
 pub struct PublishRequest {
@@ -72,14 +71,6 @@ fn bearer_token(headers: &HeaderMap) -> Option<&str> {
 /// Constant-time comparison so response timing does not leak the key.
 fn keys_match(presented: &str, expected: &str) -> bool {
     presented.as_bytes().ct_eq(expected.as_bytes()).into()
-}
-
-fn is_valid_hub_name(hub: &str) -> bool {
-    let length_is_valid = (1..=MAX_HUB_NAME_LENGTH).contains(&hub.len());
-    length_is_valid
-        && hub
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
 }
 
 fn serialize_message(request: &PublishRequest) -> serde_json::Result<HubMessage> {

@@ -1,9 +1,11 @@
 //! Self-hosted WebSocket pub/sub server.
 
 pub mod client_token;
+mod hub_name;
 pub mod hub_registry;
 mod publish;
 mod state;
+mod websocket;
 
 use axum::{
     Router,
@@ -17,6 +19,7 @@ pub fn app(state: AppState) -> Router {
     Router::new()
         .route("/health", get(health))
         .route("/api/hubs/{hub}/publish", post(publish::publish))
+        .route("/ws/{hub}", get(websocket::connect))
         .with_state(state)
 }
 

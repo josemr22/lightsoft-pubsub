@@ -26,7 +26,7 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 - [x] T2 Hub registry: get-or-create broadcast channel per hub, publish, subscribe (route: inline; RED→GREEN→REFACTOR observed; 6 tests)
 - [x] T3 Publish endpoint with API key auth (route: delegated writer, trigger: 2+ non-trivial files; RED→GREEN observed; 7 tests; parent fixed serialize error 400→500)
 - [x] T4 Client JWT validation (hub + exp) (route: delegated writer; RED→GREEN observed; 7 tests; jsonwebtoken 12 rust_crypto; secret ≥32 bytes)
-- [ ] T5 WebSocket endpoint: forward hub events, ping/pong heartbeat, lagged handling
+- [x] T5 WebSocket endpoint: forward hub events, ping/pong heartbeat, lagged handling (route: delegated writer, trigger: 2+ non-trivial files; RED→GREEN observed; 12 tests; untested: 1 KiB incoming limit, 10 s send timeout)
 - [ ] T6 Config from env, Dockerfile, Caddy example, README
 
 ## Acceptance criteria

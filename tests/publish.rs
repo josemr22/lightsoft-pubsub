@@ -10,10 +10,11 @@ use serde_json::{Value, json};
 use tower::ServiceExt;
 
 const API_KEY: &str = "test-key";
+const TOKEN_SECRET: &[u8] = b"test-secret-with-at-least-32-bytes!";
 const HUB: &str = "orders";
 
 fn app_with_state() -> (Router, AppState) {
-    let state = AppState::new(API_KEY);
+    let state = AppState::new(API_KEY, TOKEN_SECRET);
     (lightsoft_pubsub::app(state.clone()), state)
 }
 

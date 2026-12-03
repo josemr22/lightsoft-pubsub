@@ -24,7 +24,7 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 ## Tasks
 - [x] T1 Scaffold project + `GET /health` (route: inline; TDD red→green observed; cargo test/clippy/fmt pass)
 - [x] T2 Hub registry: get-or-create broadcast channel per hub, publish, subscribe (route: inline; RED→GREEN→REFACTOR observed; 6 tests)
-- [ ] T3 Publish endpoint with API key auth
+- [x] T3 Publish endpoint with API key auth (route: delegated writer, trigger: 2+ non-trivial files; RED→GREEN observed; 7 tests; parent fixed serialize error 400→500)
 - [ ] T4 Client JWT validation (hub + exp)
 - [ ] T5 WebSocket endpoint: forward hub events, ping/pong heartbeat, lagged handling
 - [ ] T6 Config from env, Dockerfile, Caddy example, README

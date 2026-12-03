@@ -1,0 +1,22 @@
+services:
+  pubsub:
+    build: ..
+    init: true # as PID 1 the server would otherwise ignore SIGTERM and wait for the kill timeout
+    restart: unless-stopped
+    env_file: .env
+    # No `ports:` on purpose: only Caddy can reach the server.
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # certificates; losing it forces re-issuance and risks rate limits
+    depends_on:
+      - pubsub
+
+volumes:
+  caddy_data:

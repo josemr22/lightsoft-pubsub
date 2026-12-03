@@ -28,7 +28,7 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 - [x] T4 Client JWT validation (hub + exp) (route: delegated writer; RED→GREEN observed; 7 tests; jsonwebtoken 12 rust_crypto; secret ≥32 bytes)
 - [x] T5 WebSocket endpoint: forward hub events, ping/pong heartbeat, lagged handling (route: delegated writer, trigger: 2+ non-trivial files; RED→GREEN observed; 12 tests; untested: 1 KiB incoming limit, 10 s send timeout)
 - [x] T5b Fix accepted T5 review findings R3-001, R3-002, R3-003 (route: inline, one non-trivial source file; RED observed for R3-001 and R3-002, both real bugs; R3-003 test checked by removing the limit)
-- [ ] T6 Config from env, Dockerfile, Caddy example, README
+- [x] T6 Config from env, Dockerfile, Caddy example, README (route: delegated writer, trigger: 2+ non-trivial files; RED→GREEN observed; 7 tests; local Docker stack smoke-tested by the parent: health, publish → browser event, 401, non-root, stop in ~1 s; Caddyfile validated; real TLS issuance and README browser snippet not executed)
 
 ## Acceptance criteria
 - Backend publishes once; every browser connected to that hub receives the event.

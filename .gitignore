@@ -1,2 +1,7 @@
 /target
 .atl/
+
+# Real deployment secrets
+.env
+*.env
+!.env.example

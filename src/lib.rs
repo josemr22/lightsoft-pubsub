@@ -1,6 +1,7 @@
 //! Self-hosted WebSocket pub/sub server.
 
 pub mod client_token;
+pub mod config;
 mod hub_name;
 pub mod hub_registry;
 mod publish;

@@ -1,0 +1,5 @@
+pubsub.example.com {
+	# Access logs stay off on purpose: browsers send the JWT in the query
+	# string (/ws/{hub}?token=...), so logging request URLs would leak tokens.
+	reverse_proxy pubsub:8080
+}

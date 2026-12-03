@@ -39,4 +39,5 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 - T1: commit 8a5cc6e; review risk medium (slice_budget_reached, Cargo.lock counted) → granted → approved & acknowledged (lineage review-5c99c308572295d9). Next reviewed boundary: 8a5cc6e.
 - T2: hub registry with idle-hub cleanup on publish; std RwLock (never held across .await).
 - T2 commit b9e2933: review assess medium, under_budget (pending in slice from boundary 8a5cc6e).
-- Next: T3 publish endpoint.
+- T3 commit cd67568 (+ 7cb4856 untrack .atl tooling cache): slice 8a5cc6e..7cb4856 review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-cd406fdc6356f85a). Next reviewed boundary: 7cb4856.
+- Next: T4 client JWT validation.

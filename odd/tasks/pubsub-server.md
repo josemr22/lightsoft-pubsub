@@ -27,6 +27,7 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 - [x] T3 Publish endpoint with API key auth (route: delegated writer, trigger: 2+ non-trivial files; RED→GREEN observed; 7 tests; parent fixed serialize error 400→500)
 - [x] T4 Client JWT validation (hub + exp) (route: delegated writer; RED→GREEN observed; 7 tests; jsonwebtoken 12 rust_crypto; secret ≥32 bytes)
 - [x] T5 WebSocket endpoint: forward hub events, ping/pong heartbeat, lagged handling (route: delegated writer, trigger: 2+ non-trivial files; RED→GREEN observed; 12 tests; untested: 1 KiB incoming limit, 10 s send timeout)
+- [x] T5b Fix accepted T5 review findings R3-001, R3-002, R3-003 (route: inline, one non-trivial source file; RED observed for R3-001 and R3-002, both real bugs; R3-003 test checked by removing the limit)
 - [ ] T6 Config from env, Dockerfile, Caddy example, README
 
 ## Acceptance criteria
@@ -42,6 +43,7 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 - T3 commit cd67568 (+ 7cb4856 untrack .atl tooling cache): slice 8a5cc6e..7cb4856 review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-cd406fdc6356f85a). Next reviewed boundary: 7cb4856.
 - T4 commit 178ad60: review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-3f1db82483ccd4c7). Next reviewed boundary: 178ad60.
 - T5 commit ae527f6: review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-afeb96b8ab4e82d7). Next reviewed boundary: ae527f6.
-- T5 advisory findings, not yet accepted or fixed: (R3-001) unbiased select may pick the heartbeat tick over a buffered pong and drop a live client; (R3-002) close handshake reply may not be flushed on client close, unproved; (R3-003) 1 KiB incoming limit has no test.
+- T5 advisory findings, accepted by the user and fixed in T5b: (R3-001) unbiased select may pick the heartbeat tick over a buffered pong and drop a live client; (R3-002) close handshake reply may not be flushed on client close, unproved; (R3-003) 1 KiB incoming limit has no test.
 - Advisory findings of the T1-T4 reviews were not captured: the output was filtered to its outcome, so any non-blocking notes are unknown.
-- Next: user decision on the T5 findings, then T6.
+- Still untested: 10 s send timeout.
+- Next: T6.

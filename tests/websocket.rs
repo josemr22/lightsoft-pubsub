@@ -8,7 +8,7 @@ use axum::{
     body::Body,
     http::{Request, StatusCode, header::AUTHORIZATION},
 };
-use futures_util::StreamExt;
+use futures_util::{SinkExt, StreamExt};
 use jsonwebtoken::{Algorithm, EncodingKey, Header, encode};
 use lightsoft_pubsub::{AppState, hub_registry::HubMessage};
 use serde_json::{Value, json};
@@ -29,6 +29,9 @@ const LONG_HEARTBEAT: Duration = Duration::from_secs(3600);
 const WAIT_LIMIT: Duration = Duration::from_secs(5);
 const POLL_PAUSE: Duration = Duration::from_millis(10);
 const PINGS_TO_SURVIVE: usize = 5;
+/// Enough rounds that a random choice between pong and tick would lose at least once.
+const STALLS_TO_SURVIVE: usize = 20;
+const MAX_INCOMING_BYTES: usize = 1024;
 const TRY_AGAIN_LATER_CODE: u16 = 1013;
 const MESSAGES_BEYOND_CHANNEL_CAPACITY: usize = 200;
 
@@ -260,4 +263,58 @@ async fn disconnected_client_stops_receiving_events() {
     drop(client);
 
     server.wait_until_nobody_listens(HUB).await;
+}
+
+#[tokio::test]
+async fn pong_that_arrives_together_with_the_heartbeat_keeps_the_client_connected() {
+    let server = start_server(SHORT_HEARTBEAT).await;
+    let mut client = server.connect(HUB).await;
+
+    for _ in 0..STALLS_TO_SURVIVE {
+        let message = next_message(&mut client).await;
+        assert!(matches!(message, Message::Ping(_)), "got {message:?}");
+        client.flush().await.unwrap();
+        // Blocking the only runtime thread makes the pong and the next tick
+        // ready at the same time when the session resumes.
+        std::thread::sleep(SHORT_HEARTBEAT * 2);
+    }
+}
+
+#[tokio::test]
+async fn client_close_completes_the_closing_handshake() {
+    let server = start_server(LONG_HEARTBEAT).await;
+    let mut client = server.connect(HUB).await;
+
+    client.close(None).await.unwrap();
+
+    let reply = next_message(&mut client).await;
+    assert!(matches!(reply, Message::Close(_)), "got {reply:?}");
+}
+
+#[tokio::test]
+async fn oversized_incoming_message_ends_the_session() {
+    let server = start_server(LONG_HEARTBEAT).await;
+    let mut client = server.connect(HUB).await;
+    let oversized = "x".repeat(MAX_INCOMING_BYTES + 1);
+
+    client.send(Message::text(oversized)).await.unwrap();
+
+    server.wait_until_nobody_listens(HUB).await;
+}
+
+#[tokio::test]
+async fn incoming_message_at_the_size_limit_keeps_the_session_open() {
+    let server = start_server(LONG_HEARTBEAT).await;
+    let mut client = server.connect(HUB).await;
+    let largest_allowed = "x".repeat(MAX_INCOMING_BYTES);
+
+    client.send(Message::text(largest_allowed)).await.unwrap();
+    client
+        .send(Message::Ping(Default::default()))
+        .await
+        .unwrap();
+
+    // The pong proves the server processed the message before it.
+    let reply = next_message(&mut client).await;
+    assert!(matches!(reply, Message::Pong(_)), "got {reply:?}");
 }

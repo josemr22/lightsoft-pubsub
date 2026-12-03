@@ -99,10 +99,13 @@ impl Session {
     }
 
     async fn next_step(&mut self) -> SessionFlow {
+        // Order matters: a pong already received must count before the heartbeat
+        // judges the client, and a busy hub must not starve either of them.
         tokio::select! {
-            received = self.hub_messages.recv() => self.forward(received).await,
-            incoming = self.socket.recv() => self.register_incoming(incoming),
+            biased;
+            incoming = self.socket.recv() => self.register_incoming(incoming).await,
             _ = self.heartbeat.tick() => self.ping_or_give_up().await,
+            received = self.hub_messages.recv() => self.forward(received).await,
         }
     }
 
@@ -114,14 +117,25 @@ impl Session {
         }
     }
 
-    fn register_incoming(&mut self, incoming: Option<Result<Message, axum::Error>>) -> SessionFlow {
+    async fn register_incoming(
+        &mut self,
+        incoming: Option<Result<Message, axum::Error>>,
+    ) -> SessionFlow {
         match incoming {
-            Some(Ok(Message::Close(_))) | Some(Err(_)) | None => SessionFlow::End,
+            Some(Ok(Message::Close(_))) => self.finish_closing_handshake().await,
+            Some(Err(_)) | None => SessionFlow::End,
             Some(Ok(_)) => {
                 self.heard_from_client = true;
                 SessionFlow::Continue
             }
         }
+    }
+
+    /// The close reply is only queued when the close frame is read; reading once
+    /// more flushes it, so browsers see a clean closure instead of a reset.
+    async fn finish_closing_handshake(&mut self) -> SessionFlow {
+        let _ = timeout(SEND_TIMEOUT, self.socket.recv()).await;
+        SessionFlow::End
     }
 
     async fn ping_or_give_up(&mut self) -> SessionFlow {

@@ -194,3 +194,7 @@ cargo test
 cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 ```
+
+## License
+
+[MIT](LICENSE)

@@ -46,4 +46,5 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 - T5 advisory findings, accepted by the user and fixed in T5b: (R3-001) unbiased select may pick the heartbeat tick over a buffered pong and drop a live client; (R3-002) close handshake reply may not be flushed on client close, unproved; (R3-003) 1 KiB incoming limit has no test.
 - Advisory findings of the T1-T4 reviews were not captured: the output was filtered to its outcome, so any non-blocking notes are unknown.
 - Still untested: 10 s send timeout.
+- T5b commit 53eeadf: review medium, under_budget (pending in slice from boundary ae527f6).
 - Next: T6.

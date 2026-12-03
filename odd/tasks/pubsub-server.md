@@ -41,4 +41,7 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 - T2 commit b9e2933: review assess medium, under_budget (pending in slice from boundary 8a5cc6e).
 - T3 commit cd67568 (+ 7cb4856 untrack .atl tooling cache): slice 8a5cc6e..7cb4856 review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-cd406fdc6356f85a). Next reviewed boundary: 7cb4856.
 - T4 commit 178ad60: review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-3f1db82483ccd4c7). Next reviewed boundary: 178ad60.
-- Next: T5 WebSocket endpoint.
+- T5 commit ae527f6: review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-afeb96b8ab4e82d7). Next reviewed boundary: ae527f6.
+- T5 advisory findings, not yet accepted or fixed: (R3-001) unbiased select may pick the heartbeat tick over a buffered pong and drop a live client; (R3-002) close handshake reply may not be flushed on client close, unproved; (R3-003) 1 KiB incoming limit has no test.
+- Advisory findings of the T1-T4 reviews were not captured: the output was filtered to its outcome, so any non-blocking notes are unknown.
+- Next: user decision on the T5 findings, then T6.

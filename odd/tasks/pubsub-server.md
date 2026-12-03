@@ -37,16 +37,16 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 
 ## Progress
 - Rust toolchain installed via `brew install rustup` (keg-only: `/opt/homebrew/opt/rustup/bin` must be on PATH).
-- T1: commit 8a5cc6e; review risk medium (slice_budget_reached, Cargo.lock counted) → granted → approved & acknowledged (lineage review-5c99c308572295d9). Next reviewed boundary: 8a5cc6e.
+- T1: commit 97cb4e9; review risk medium (slice_budget_reached, Cargo.lock counted) → granted → approved & acknowledged (lineage review-5c99c308572295d9). Next reviewed boundary: 97cb4e9.
 - T2: hub registry with idle-hub cleanup on publish; std RwLock (never held across .await).
-- T2 commit b9e2933: review assess medium, under_budget (pending in slice from boundary 8a5cc6e).
-- T3 commit cd67568 (+ 7cb4856 untrack .atl tooling cache): slice 8a5cc6e..7cb4856 review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-cd406fdc6356f85a). Next reviewed boundary: 7cb4856.
-- T4 commit 178ad60: review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-3f1db82483ccd4c7). Next reviewed boundary: 178ad60.
-- T5 commit ae527f6: review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-afeb96b8ab4e82d7). Next reviewed boundary: ae527f6.
+- T2 commit 1a8a6aa: review assess medium, under_budget (pending in slice from boundary 97cb4e9).
+- T3 commit 07b0d53 (+ 1e2be18 untrack .atl tooling cache): slice 97cb4e9..1e2be18 review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-cd406fdc6356f85a). Next reviewed boundary: 1e2be18.
+- T4 commit d85666c: review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-3f1db82483ccd4c7). Next reviewed boundary: d85666c.
+- T5 commit 0f11e64: review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-afeb96b8ab4e82d7). Next reviewed boundary: 0f11e64.
 - T5 advisory findings, accepted by the user and fixed in T5b: (R3-001) unbiased select may pick the heartbeat tick over a buffered pong and drop a live client; (R3-002) close handshake reply may not be flushed on client close, unproved; (R3-003) 1 KiB incoming limit has no test.
 - Advisory findings of the T1-T4 reviews were not captured: the output was filtered to its outcome, so any non-blocking notes are unknown.
 - Still untested: 10 s send timeout.
-- T5b commit 53eeadf: review medium, under_budget (pending in slice from boundary ae527f6).
-- T6 commit dcb6f2e: slice ae527f6..dcb6f2e (T5b + T6) review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-3e04c984a7e719e8). Next reviewed boundary: dcb6f2e.
+- T5b commit 63d9296: review medium, under_budget (pending in slice from boundary 0f11e64).
+- T6 commit 845ec6b: slice 0f11e64..845ec6b (T5b + T6) review medium, slice_budget_reached → granted → approved & acknowledged (lineage review-3e04c984a7e719e8). Next reviewed boundary: 845ec6b.
 - T6 advisory findings, not accepted or fixed: (R3-001) config tests do not assert the secrets reach Config, nor the exact 32-byte boundary; (R3-002) a non-Unicode PUBSUB_LISTEN_ADDRESS silently falls back to the default; (R3-003) a client flooding frames can delay its own session only.
 - Next: all tasks done. User decides on the T6 findings, merge to main, remote repository and VPS deployment.

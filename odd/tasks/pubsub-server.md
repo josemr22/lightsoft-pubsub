@@ -1,0 +1,38 @@
+# Feature: Self-hosted WebSocket pub/sub server
+
+## Objective
+Replace Azure Web PubSub (free tier, 20 concurrent connections) with a self-hosted Rust server on a VPS.
+
+## Problem / Why
+Projects need server-to-browser events. Azure free tier caps at 20 concurrent connections; upgrading is not an option today.
+
+## Scope
+- Backend is the only publisher; browsers only listen.
+- `sendToAll` per hub only (no groups, no per-user messages for now).
+
+## API contract
+- `POST /api/hubs/{hub}/publish` — backend, `Authorization: Bearer <API_KEY>`, body `{ "event": string, "data": any }`.
+- `GET /ws/{hub}?token=<jwt>` — browser WebSocket upgrade; JWT (HS256, shared secret) carries the allowed `hub` and `exp`.
+- `GET /health` — liveness.
+
+## Constraints
+- Stack: tokio + axum + `tokio::sync::broadcast` per hub.
+- TLS terminated by a reverse proxy (Caddy).
+- TDD: ON (source: user global CLAUDE.md). Runner: `cargo test`.
+- Delivery strategy: ask-on-risk.
+
+## Tasks
+- [x] T1 Scaffold project + `GET /health` (route: inline; TDD red→green observed; cargo test/clippy/fmt pass)
+- [ ] T2 Hub registry: get-or-create broadcast channel per hub, publish, subscribe
+- [ ] T3 Publish endpoint with API key auth
+- [ ] T4 Client JWT validation (hub + exp)
+- [ ] T5 WebSocket endpoint: forward hub events, ping/pong heartbeat, lagged handling
+- [ ] T6 Config from env, Dockerfile, Caddy example, README
+
+## Acceptance criteria
+- Backend publishes once; every browser connected to that hub receives the event.
+- Invalid API key → 401; invalid/expired/mismatched-hub JWT → 401.
+- `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt --check` pass.
+
+## Progress
+- Rust toolchain installed via `brew install rustup` (keg-only: `/opt/homebrew/opt/rustup/bin` must be on PATH).

@@ -23,7 +23,7 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 
 ## Tasks
 - [x] T1 Scaffold project + `GET /health` (route: inline; TDD red→green observed; cargo test/clippy/fmt pass)
-- [ ] T2 Hub registry: get-or-create broadcast channel per hub, publish, subscribe
+- [x] T2 Hub registry: get-or-create broadcast channel per hub, publish, subscribe (route: inline; RED→GREEN→REFACTOR observed; 6 tests)
 - [ ] T3 Publish endpoint with API key auth
 - [ ] T4 Client JWT validation (hub + exp)
 - [ ] T5 WebSocket endpoint: forward hub events, ping/pong heartbeat, lagged handling
@@ -37,4 +37,5 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 ## Progress
 - Rust toolchain installed via `brew install rustup` (keg-only: `/opt/homebrew/opt/rustup/bin` must be on PATH).
 - T1: commit 8a5cc6e; review risk medium (slice_budget_reached, Cargo.lock counted) → granted → approved & acknowledged (lineage review-5c99c308572295d9). Next reviewed boundary: 8a5cc6e.
-- Next: T2 hub registry.
+- T2: hub registry with idle-hub cleanup on publish; std RwLock (never held across .await).
+- Next: T3 publish endpoint.

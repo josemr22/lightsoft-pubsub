@@ -38,4 +38,5 @@ Projects need server-to-browser events. Azure free tier caps at 20 concurrent co
 - Rust toolchain installed via `brew install rustup` (keg-only: `/opt/homebrew/opt/rustup/bin` must be on PATH).
 - T1: commit 8a5cc6e; review risk medium (slice_budget_reached, Cargo.lock counted) → granted → approved & acknowledged (lineage review-5c99c308572295d9). Next reviewed boundary: 8a5cc6e.
 - T2: hub registry with idle-hub cleanup on publish; std RwLock (never held across .await).
+- T2 commit b9e2933: review assess medium, under_budget (pending in slice from boundary 8a5cc6e).
 - Next: T3 publish endpoint.
